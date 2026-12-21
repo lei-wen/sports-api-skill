@@ -1,0 +1,4 @@
+interface:
+  display_name: "比赛交易排名"
+  short_description: "调用比赛交易排名接口"
+  default_prompt: "使用 $sports-api-match-trade-rank 处理比赛交易排名请求。"

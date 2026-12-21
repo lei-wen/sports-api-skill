@@ -1,0 +1,4 @@
+interface:
+  display_name: "平台受注倾向-数据对比"
+  short_description: "调用平台受注倾向数据对比接口"
+  default_prompt: "使用 $sports-api-match-bet-trend-compare 处理平台受注倾向数据对比请求。"

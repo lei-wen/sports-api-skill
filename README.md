@@ -2,7 +2,7 @@
 
 `sports-api-skill` 是遵循 [Agent Skills 开放格式](https://agentskills.io/specification) 的红火体育赛事数据和数字彩开奖的统一入口，可用于 Codex、Claude Code、GitHub Copilot 及其他兼容 Agent Skills 的客户端。
 
-它根据用户的自然语言意图，在 59 个接口指南中选择最匹配的接口，检查必填参数，在参数不足或意图有歧义时先向用户提问，然后调用对应 API。仓库中的 Skill 可以整体安装，无需逐个注册 59 个接口指南。嵌套的 `skills/` 目录作为总 Skill 的附带资源使用，不依赖宿主自动发现嵌套 Skill。
+它根据用户的自然语言意图，在 65 个接口指南中选择最匹配的接口，检查必填参数，在参数不足或意图有歧义时先向用户提问，然后调用对应 API。仓库中的 Skill 可以整体安装，无需逐个注册 65 个接口指南。嵌套的 `skills/` 目录作为总 Skill 的附带资源使用，不依赖宿主自动发现嵌套 Skill。
 
 接口说明来源：[赛事数据接口说明文档](https://jnjr8fzspd.feishu.cn/wiki/KugUwOiMziGWqQkNPngcttsTnoe)。源文档当前标记为草稿，本仓库保留其参数命名和大小写。
 
@@ -13,6 +13,7 @@
 | 赛事数据 | 在售竞猜赛程、竞彩足球和竞彩篮球未开售赛程、玩法选项、按日期或比赛 ID 查赛果、传统足彩开奖、北京单场期次及赛果、数字彩最新及历史开奖 |
 | 比赛详情 | 战绩、阵容、排名、直播 |
 | 指数与交易 | 胜平负、让球、凯利、总进球、比分、半全场、欧指与亚指走势、主客对比、必发交易盈亏及明细 |
+| 投注趋势 | 按日期查比赛交易排名、单场平台交易分布与交易盈亏、平台受注倾向的交易盈亏/指数变化/数据对比/历史相似统计明细 |
 | 情报内参 | 单场密报、按彩种分页或按更新时间筛选密报列表、内参、选号分布 |
 | 世界杯/女篮世界杯 | 赛季、赛事资料、近期及完整赛程、晋级图、分组积分、球队榜及球员榜 |
 | 球队资料库 | 主页、赛程、球员、资料、统计、转会及可查询年份 |
@@ -176,6 +177,7 @@ curl --fail-with-body --request POST \
 - 指数详情还需要 `odds_type` 和 `book_maker_id`。
 - 数字彩历史开奖需要 `lottery_type`，例如双色球用 `SSQ`。
 - 按比赛查询外网资讯时，每个比赛 ID 对应一个 `matchid2_list[]` 表单字段。
+- 投注趋势接口：比赛交易排名使用 `jc_type`（`jczq` 或 `dc`）和可选的 `date`；平台交易分布使用 `jc_type` 与 `match_id2`；平台受注倾向系列使用 `lottery_type`（`SportteryNWDL` 胜平负或 `SportteryWDL` 让球胜平负）与 `match_id2`，其中历史相似统计明细还需要 `search_type`。
 
 ## 响应与错误码
 
@@ -238,14 +240,14 @@ sports-api-skill/
     ├── references/installation.md
     ├── references/routes.md
     └── skills/
-        └── 59 个接口指南/
+        └── 65 个接口指南/
             ├── SKILL.md
             └── agents/openai.yaml
 ```
 
 ## 文档同步
 
-当前接口文档将“专家及内容”标为待定。每次同步文档后，核对每个有请求定义的接口对应一个指南和一条路由，并更新接口数量。
+当前接口文档将“专家及内容”标为待定；2.11 投注趋势已按文档同步。每次同步文档后，核对每个有请求定义的接口对应一个指南和一条路由，并更新接口数量。
 
 ## 安全约定
 
@@ -262,7 +264,7 @@ sports-api-skill/
 test -f sports-api-skill/SKILL.md
 test -x scripts/install.sh
 test -x sports-api-skill/scripts/request.sh
-test "$(find sports-api-skill/skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" = "59"
+test "$(find sports-api-skill/skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" = "65"
 ```
 
 如果已安装 [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref)，还可以按开放规范验证：

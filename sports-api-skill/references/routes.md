@@ -114,6 +114,17 @@
 | 按一个或多个比赛 ID 查询外网文章、新闻或中文资讯 | `sports-api-game-news-external` |
 | 按单个比赛 ID 查询综合情报、伤停、主客队情报和外网资讯 | `sports-api-game-news-report` |
 
+## 2.11 投注趋势
+
+| 用户意图 | 接口指南 |
+|---|---|
+| 指定日期的竞彩足球或北京单场比赛交易排名、投注趋势概况 | `sports-api-match-trade-rank` |
+| 指定比赛各玩法的平台交易分布和交易盈亏 | `sports-api-match-trade-distribution` |
+| 指定比赛胜平负/让球受注倾向的交易盈亏、盈亏走势图或各选项相似历史统计 | `sports-api-match-bet-trend-profit` |
+| 指定比赛受注倾向的指数变化、交易规模走势或官方 SP 赔率变化历史 | `sports-api-match-bet-trend-odds-change` |
+| 指定比赛受注倾向的数据对比、各平台交易/人气占比 | `sports-api-match-bet-trend-compare` |
+| 指定比赛受注倾向的历史相似统计明细、相似历史比赛列表 | `sports-api-match-bet-trend-similar-detail` |
+
 ## 决策边界
 
 - “竞彩赛程”优先路由到 `sports-api-match-list`。
@@ -124,4 +135,6 @@
 - 比赛赛果按 ID 使用 `sports-api-match-prize-by-id`，按比赛日期或传统足彩期次使用 `sports-api-match-prize-list`。数字彩使用本表的最新开奖或历史开奖指南。
 - 用户提供别名文字且明确实体类型时使用 `sports-api-alias-type`；仅提供别名文字时使用 `sports-api-alias`；提供比赛 ID 列表并要关联实体别名时使用 `sports-api-alias-games`。名称为“比赛”的实体类型查询仍属于 `sports-api-alias-type`，不能误当成比赛 ID 查询。
 - 按日期查资讯使用 `sports-api-game-news-date`。按比赛查外网文章使用 `sports-api-game-news-external`，需要单场综合情报与资讯时使用 `sports-api-game-news-report`。
+- 投注趋势按维度拆分：按日期查看比赛交易排名使用 `sports-api-match-trade-rank`；单场各玩法的平台交易分布与盈亏使用 `sports-api-match-trade-distribution`；单场受注倾向的交易盈亏/走势选 `sports-api-match-bet-trend-profit`，指数变化/交易规模走势/SP 赔率历史选 `sports-api-match-bet-trend-odds-change`，平台占比对比选 `sports-api-match-bet-trend-compare`，相似历史比赛明细选 `sports-api-match-bet-trend-similar-detail`。
+- 查跨机构赔率列表、赔率详情或必发盈亏/交易明细时仍使用 2.3 指数分组下的原接口；投注趋势接口使用 `lottery_type`（`SportteryNWDL` 胜平负、`SportteryWDL` 让球胜平负）或 `jc_type`（仅 `jczq`、`dc`），不要混用参数名。
 - 仍有两个同等合理的候选项时，不调用接口，先给出编号选项让用户确认。

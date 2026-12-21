@@ -1,0 +1,4 @@
+interface:
+  display_name: "平台交易分布"
+  short_description: "调用平台交易分布与交易盈亏接口"
+  default_prompt: "使用 $sports-api-match-trade-distribution 处理平台交易分布请求。"
